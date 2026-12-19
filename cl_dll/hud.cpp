@@ -77,9 +77,9 @@ public:
 
 	virtual bool			CanShowSpeakerLabels()
 	{
-		if( gViewPort && gViewPort->m_pScoreBoard )
-			return !gViewPort->m_pScoreBoard->isVisible();
-		else
+		//if( gViewPort && gViewPort->m_pScoreBoard )
+			//return !gViewPort->m_pScoreBoard->isVisible();
+		//else
 			return false;
 	}
 };
@@ -168,9 +168,9 @@ void __CmdFunc_ForceCloseCommandMenu( void )
 
 void __CmdFunc_ToggleServerBrowser( void )
 {
-	if ( gViewPort )
+	//if ( gViewPort )
 	{
-		gViewPort->ToggleServerBrowser();
+		//gViewPort->ToggleServerBrowser();
 	}
 }
 
@@ -687,7 +687,7 @@ gEngfuncs.pfnAddCommand( "_", AliasExCmd );
 
 	m_Menu.Init();
 	
-	ServersInit();
+	//ServersInit();
 
 	MsgFunc_ResetHUD(0, 0, NULL );
 }
