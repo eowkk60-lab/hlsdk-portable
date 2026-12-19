@@ -82,6 +82,8 @@ set (CLDLL_SOURCES
 	battery.cpp
 	cdll_int.cpp
 	com_weapons.cpp
+    custom_hud.cpp
+	ruler.cpp
 	death.cpp
 	demo.cpp
 	entity.cpp
