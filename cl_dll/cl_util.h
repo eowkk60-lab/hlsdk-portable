@@ -15,7 +15,7 @@
 //
 // cl_util.h
 //
-
+#pragma once
 #include "cvardef.h"
 
 #ifndef TRUE
@@ -29,6 +29,9 @@ bool IsXashFWGS( void );
 #define DrawSetTextColor (*gEngfuncs.pfnDrawSetTextColor)
 #define XRES_HD(x) ((int)(float(x) * ((float)ScreenWidth / 1280.0f) + 0.5f))
 #define YRES_HD(y) ((int)(float(y) * ((float)ScreenHeight / 720.0f) + 0.5f))
+int DrawUtfString( int xpos, int ypos, int iMaxX, const char *szIt, int r, int g, int b );
+int DrawUtfStringReverse( int xpos, int ypos, int iMinX, const char *szIt, int r, int g, int b );
+int GetSpriteRes( int w, int h );
 
 
 // Macros to hook function calls into the HUD object
