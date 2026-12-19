@@ -1011,7 +1011,7 @@ void AliasExCmd( void )
         }
         else
         {
-            strcpy(cvar->string, args.c_str());
+            strcpy((char *)cvar->string, args.c_str());
             cvar->value = atof( gEngfuncs.Cmd_Argv(2) );
         }
     }
