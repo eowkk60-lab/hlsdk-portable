@@ -116,6 +116,10 @@ TYPEDESCRIPTION	CBasePlayer::m_playerSaveData[] =
 	DEFINE_FIELD( CBasePlayer, m_pTank, FIELD_EHANDLE ),
 	DEFINE_FIELD( CBasePlayer, m_iHideHUD, FIELD_INTEGER ),
 	DEFINE_FIELD( CBasePlayer, m_iFOV, FIELD_INTEGER ),
+	// YaLTeR
+	DEFINE_FIELD( CBasePlayer, m_flSaveStartThrow, FIELD_FLOAT ),
+	DEFINE_FIELD( CBasePlayer, m_flSaveStartCharge, FIELD_FLOAT ),
+	DEFINE_FIELD( CBasePlayer, m_flTimeBeforeLoad, FIELD_FLOAT ),
 
 	//DEFINE_FIELD( CBasePlayer, m_fDeadTime, FIELD_FLOAT ), // only used in multiplayer games
 	//DEFINE_FIELD( CBasePlayer, m_fGameHUDInitialized, FIELD_INTEGER ), // only used in multiplayer games
@@ -184,6 +188,16 @@ int gmsgTeamNames = 0;
 
 int gmsgStatusText = 0;
 int gmsgStatusValue = 0;
+// YaLTeR
+int gmsgEntityHealth = 0;
+int gmsgEntityInfo = 0;
+int gmsgEntityFired = 0;
+int gmsgEntityFireReset = 0;
+
+char m_szLastFiremonTarget[128];
+
+extern cvar_t firemon_target;
+
 
 void LinkUserMessages( void )
 {
@@ -230,6 +244,12 @@ void LinkUserMessages( void )
 
 	gmsgStatusText = REG_USER_MSG( "StatusText", -1 );
 	gmsgStatusValue = REG_USER_MSG( "StatusValue", 3 );
+		// YaLTeR
+	gmsgEntityHealth = REG_USER_MSG("EntHealth", 4);
+	gmsgEntityInfo = REG_USER_MSG("EntInfo", -1);
+	gmsgEntityFired = REG_USER_MSG("EntFired", 0);
+	gmsgEntityFireReset = REG_USER_MSG("FireReset", 0);
+
 }
 
 LINK_ENTITY_TO_CLASS( player, CBasePlayer )
@@ -1873,10 +1893,34 @@ void CBasePlayer::UpdateStatusBar()
 #define	MAX_CLIMB_SPEED			200	// fastest vertical climbing speed possible
 #define	CLIMB_SPEED_DEC			15	// climbing deceleration rate
 #define	CLIMB_PUNCH_X			-7  // how far to 'punch' client X axis when climbing
-#define CLIMB_PUNCH_Z			7	// how far to 'punch' client Z axis when climbing
+#define CLIMB_PUNCH_Z			7	// how far to 'punch' client Z axis when climbing// YaLTeR
+extern cvar_t sethealth;
+extern cvar_t setbattery;
+
+extern cvar_t sv_bhopcap;
+extern "C" unsigned char g_Bhopcap;
+
 
 void CBasePlayer::PreThink( void )
 {
+	// YaLTeR
+	if (sethealth.value != -1)
+	{
+		int hp = sethealth.value;
+		CVAR_SET_FLOAT("sv_sethealth", -1);
+		if (hp >= 0)
+			pev->health = hp;
+	}
+	if (setbattery.value != -1)
+	{
+		int battery = setbattery.value;
+		CVAR_SET_FLOAT("sv_setbattery", -1);
+		if (battery >= 0)
+			pev->armorvalue = battery;
+	}
+	g_Bhopcap = (sv_bhopcap.value != 0.0f) ? 1 : 0;
+
+
 	int buttonsChanged = ( m_afButtonLast ^ pev->button );	// These buttons have changed this frame
 
 	// Debounced button codes for pressed/released
@@ -3226,6 +3270,11 @@ void CBasePlayer::SelectItem( const char *pstr )
 		m_pActiveItem->pev->oldbuttons = 0;
 		m_pActiveItem->UpdateItemInfo();
 	}
+		if (m_pLastItem && m_pLastItem->m_iId == WEAPON_GAUSS)
+	{
+		CLIENT_COMMAND(edict(), "hud_gaussboost_disable\n");
+	}
+
 }
 
 void CBasePlayer::SelectLastItem( void )
@@ -4239,7 +4288,48 @@ void CBasePlayer::UpdateClientData( void )
 		UpdateStatusBar();
 		m_flNextSBarUpdateTime = gpGlobals->time + 0.2f;
 	}
+		// YaLTeR
+	float entityHealth = 0.0;
+
+	CBaseEntity *pEntity = FindEntityForward( this );
+	if ( pEntity )
+	{
+		entityHealth = pEntity->pev->health;
+
+		MESSAGE_BEGIN( MSG_ONE, gmsgEntityInfo, NULL, pev );
+			WRITE_STRING( STRING( pEntity->pev->classname ) );
+			WRITE_STRING( STRING( pEntity->pev->model ) );
+		MESSAGE_END();
+	}
+	else
+	{
+		MESSAGE_BEGIN( MSG_ONE, gmsgEntityInfo, NULL, pev );
+			WRITE_STRING( "n/a" );
+			WRITE_STRING( "n/a" );
+		MESSAGE_END();
+	}
+
+	int *entHP_pointer = (int*) &entityHealth;
+
+	MESSAGE_BEGIN( MSG_ONE, gmsgEntityHealth, NULL, pev );
+		WRITE_LONG( *entHP_pointer );
+	MESSAGE_END();
+
+	if ( m_szLastFiremonTarget[0] )
+	{
+		if ( strcmp( m_szLastFiremonTarget, firemon_target.string ) )
+		{
+			MESSAGE_BEGIN( MSG_ONE, gmsgEntityFireReset, NULL, pev );
+			MESSAGE_END();
+		}
+	}
+	else
+	{
+		sprintf( m_szLastFiremonTarget, "%s", firemon_target.string );
+	}
+
 }
+
 
 //=========================================================
 // FBecomeProne - Overridden for the player to set the proper
