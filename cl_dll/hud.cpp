@@ -34,6 +34,7 @@
 #include "vgui_scorepanel.h"
 
 cvar_t *hud_color;
+cvar_t *hud_textmode;
 
 class CHLVoiceStatusHelper : public IVoiceStatusHelper
 {
@@ -503,7 +504,8 @@ void CHud :: Init( void )
 // YaLTeR Start
 con_color = gEngfuncs.pfnGetCvarPointer( "con_color" );
 hud_color = gEngfuncs.pfnRegisterVariable( "hud_color", "auto", FCVAR_ARCHIVE);
-
+hud_textmode = CVAR_CREATE( "hud_textmode", "0", FCVAR_ARCHIVE );
+	
 hud_viewangle_x = gEngfuncs.pfnRegisterVariable( "hud_viewangle_x","0",FCVAR_ARCHIVE);
 hud_viewangle_x_pos = gEngfuncs.pfnRegisterVariable( "hud_viewangle_x_pos","0",FCVAR_ARCHIVE);
 hud_viewangle_y = gEngfuncs.pfnRegisterVariable( "hud_viewangle_y","0",FCVAR_ARCHIVE);
