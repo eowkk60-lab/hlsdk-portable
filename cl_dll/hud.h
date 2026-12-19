@@ -27,6 +27,7 @@
 #define RGB_GREENISH 0x0000A000 //0,160,0
 
 #include "wrect.h"
+#include "custom_hud.h"
 #include "cl_dll.h"
 #include "ammo.h"
 #include "cvardef.h"
@@ -600,6 +601,7 @@ public:
 
 	CHudAmmo		m_Ammo;
 	CHudHealth		m_Health;
+    CHudCustom m_CustomHud;
 	CHudSpectator		m_Spectator;
 	CHudGeiger		m_Geiger;
 	CHudBattery		m_Battery;
