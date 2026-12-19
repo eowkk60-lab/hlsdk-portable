@@ -55,6 +55,37 @@ cvar_t allow_spectators = { "allow_spectators", "0", FCVAR_SERVER };	// 0 preven
 cvar_t multibyte_only = { "mp_multibyte_only", "0", FCVAR_SERVER };
 
 cvar_t mp_chattime	= { "mp_chattime","10", FCVAR_SERVER };
+// YaLTeR
+cvar_t sethealth = { "sv_sethealth", "-1", FCVAR_SERVER };
+cvar_t setbattery = { "sv_setbattery", "-1", FCVAR_SERVER };
+cvar_t firemon_target = { "sv_firemon_target", "", FCVAR_SERVER };
+
+cvar_t sv_trigger_alpha = { "sv_trigger_alpha", "128", FCVAR_SERVER };
+cvar_t sv_trigger_changelevel_display = { "sv_trigger_changelevel_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_changelevel_color = { "sv_trigger_changelevel_color", "0 255 0", FCVAR_SERVER };
+cvar_t sv_trigger_transition_display = { "sv_trigger_transition_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_transition_color = { "sv_trigger_transition_color", "0 255 255", FCVAR_SERVER };
+cvar_t sv_trigger_hurt_display = { "sv_trigger_hurt_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_hurt_color = { "sv_trigger_hurt_color", "255 0 0", FCVAR_SERVER };
+cvar_t sv_trigger_push_display = { "sv_trigger_push_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_push_color = { "sv_trigger_push_color", "0 0 255", FCVAR_SERVER };
+cvar_t sv_trigger_once_display = { "sv_trigger_once_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_once_color = { "sv_trigger_once_color", "255 255 0", FCVAR_SERVER };
+cvar_t sv_trigger_multiple_display = { "sv_trigger_multiple_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_multiple_color = { "sv_trigger_multiple_color", "255 128 0", FCVAR_SERVER };
+cvar_t sv_trigger_teleport_display = { "sv_trigger_teleport_display", "0", FCVAR_SERVER };
+cvar_t sv_trigger_teleport_color = { "sv_trigger_teleport_color", "255 0 255", FCVAR_SERVER };
+
+cvar_t sv_info_landmark_display = { "sv_info_landmark_display", "0", FCVAR_SERVER };
+cvar_t sv_info_landmark_model = { "sv_info_landmark_model", "models/w_battery.mdl", FCVAR_SERVER };
+
+cvar_t sv_explosion_display = { "sv_explosion_display", "1", FCVAR_SERVER };
+
+cvar_t sv_dumptriggers = { "sv_dumptriggers", "0", FCVAR_SERVER };
+
+cvar_t sv_bhopcap = { "sv_bhopcap", "0", FCVAR_SERVER };
+cvar_t sv_crowbar_won_damage = { "sv_crowbar_won_damage", "1", FCVAR_SERVER };
+
 
 // Engine Cvars
 cvar_t *g_psv_gravity;
@@ -511,6 +542,37 @@ void GameDLLInit( void )
 	CVAR_REGISTER( &multibyte_only );
 
 	CVAR_REGISTER( &mp_chattime );
+		// YaLTeR
+	CVAR_REGISTER (&sethealth);
+	CVAR_REGISTER (&setbattery);
+	CVAR_REGISTER (&firemon_target);
+
+	CVAR_REGISTER (&sv_trigger_alpha);
+	CVAR_REGISTER (&sv_trigger_changelevel_display);
+	CVAR_REGISTER (&sv_trigger_changelevel_color);
+	CVAR_REGISTER (&sv_trigger_transition_display);
+	CVAR_REGISTER (&sv_trigger_transition_color);
+	CVAR_REGISTER (&sv_trigger_hurt_display);
+	CVAR_REGISTER (&sv_trigger_hurt_color);
+	CVAR_REGISTER (&sv_trigger_push_display);
+	CVAR_REGISTER (&sv_trigger_push_color);
+	CVAR_REGISTER (&sv_trigger_once_display);
+	CVAR_REGISTER (&sv_trigger_once_color);
+	CVAR_REGISTER (&sv_trigger_multiple_display);
+	CVAR_REGISTER (&sv_trigger_multiple_color);
+	CVAR_REGISTER (&sv_trigger_teleport_display);
+	CVAR_REGISTER (&sv_trigger_teleport_color);
+
+	CVAR_REGISTER (&sv_info_landmark_display);
+	CVAR_REGISTER (&sv_info_landmark_model);
+
+	CVAR_REGISTER (&sv_explosion_display);
+
+	CVAR_REGISTER (&sv_dumptriggers);
+
+	CVAR_REGISTER (&sv_bhopcap);
+	CVAR_REGISTER (&sv_crowbar_won_damage);
+
 	CVAR_REGISTER( &sv_busters );
 
 
