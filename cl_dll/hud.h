@@ -529,6 +529,7 @@ private:
 //
 //-----------------------------------------------------
 //
+#include "custom_hud.h"
 class CHud
 {
 private:
