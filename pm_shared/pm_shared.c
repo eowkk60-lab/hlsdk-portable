@@ -37,6 +37,7 @@ int iJumpSpectator;
 extern float vJumpOrigin[3];
 extern float vJumpAngles[3];
 #endif
+unsigned char g_Bhopcap = 0;
 
 static int pm_shared_initialized = 0;
 
@@ -2627,7 +2628,7 @@ void PM_Jump( void )
 	if( pmove->multiplayer )
 		bunnyjump = atoi( pmove->PM_Info_ValueForKey( pmove->physinfo, "bj" ) ) ? true : false;
 
-	if( !bunnyjump )
+	if( !bunnyjump && g_Bhopcap != 0 )
 		PM_PreventMegaBunnyJumping();
 
 	// Don't play jump sounds while frozen.
