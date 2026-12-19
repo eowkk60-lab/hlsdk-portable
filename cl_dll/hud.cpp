@@ -212,8 +212,8 @@ int __MsgFunc_VGUIMenu(const char *pszName, int iSize, void *pbuf)
 
 int __MsgFunc_MOTD(const char *pszName, int iSize, void *pbuf)
 {
-	if (gViewPort)
-		return gViewPort->MsgFunc_MOTD( pszName, iSize, pbuf );
+	//if (gViewPort)
+		//return gViewPort->MsgFunc_MOTD( pszName, iSize, pbuf );
 	return 0;
 }
 
@@ -240,22 +240,22 @@ int __MsgFunc_ServerName(const char *pszName, int iSize, void *pbuf)
 
 int __MsgFunc_ScoreInfo(const char *pszName, int iSize, void *pbuf)
 {
-	if (gViewPort)
-		return gViewPort->MsgFunc_ScoreInfo( pszName, iSize, pbuf );
+	//if (gViewPort)
+		//return gViewPort->MsgFunc_ScoreInfo( pszName, iSize, pbuf );
 	return 0;
 }
 
 int __MsgFunc_TeamScore(const char *pszName, int iSize, void *pbuf)
 {
-	if (gViewPort)
-		return gViewPort->MsgFunc_TeamScore( pszName, iSize, pbuf );
+	//if (gViewPort)
+		//return gViewPort->MsgFunc_TeamScore( pszName, iSize, pbuf );
 	return 0;
 }
 
 int __MsgFunc_TeamInfo(const char *pszName, int iSize, void *pbuf)
 {
-	if (gViewPort)
-		return gViewPort->MsgFunc_TeamInfo( pszName, iSize, pbuf );
+	//if (gViewPort)
+		//return gViewPort->MsgFunc_TeamInfo( pszName, iSize, pbuf );
 	return 0;
 }
 
@@ -716,7 +716,7 @@ CHud :: ~CHud()
 		m_pHudList = NULL;
 	}
 
-	ServersShutdown();
+	//ServersShutdown();
 }
 
 // GetSpriteIndex()
@@ -778,7 +778,7 @@ void CHud :: VidInit( void )
 
 			p = m_pSpriteList;
 			int index = 0;
-			for ( j = 0; j < m_iSpriteCountAllRes; j++ )
+			for (int j = 0; j < m_iSpriteCountAllRes; j++ )
 			{
 				if ( p->iRes == m_iRes )
 				{
