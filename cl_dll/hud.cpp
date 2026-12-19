@@ -31,7 +31,7 @@
 
 #include "demo.h"
 #include "demo_api.h"
-#include "vgui_scorepanel.h"
+//#include "vgui_scorepanel.h"
 
 cvar_t *hud_color;
 cvar_t *hud_textmode;
