@@ -24,6 +24,8 @@
 #endif
 #define Q_min( a, b ) ( ( ( a ) < ( b ) ) ? ( a ) : ( b ) )
 #define Q_max( a, b ) ( ( ( a ) > ( b ) ) ? ( a ) : ( b ) )
+extern cvar_t *hud_textmode;
+bool IsXashFWGS( void );
 
 // Macros to hook function calls into the HUD object
 #define HOOK_MESSAGE(x) gEngfuncs.pfnHookUserMsg(#x, __MsgFunc_##x );
