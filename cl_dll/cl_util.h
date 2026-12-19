@@ -27,6 +27,9 @@
 extern cvar_t *hud_textmode;
 bool IsXashFWGS( void );
 #define DrawSetTextColor (*gEngfuncs.pfnDrawSetTextColor)
+#define XRES_HD(x) ((int)(float(x) * ((float)ScreenWidth / 1280.0f) + 0.5f))
+#define YRES_HD(y) ((int)(float(y) * ((float)ScreenHeight / 720.0f) + 0.5f))
+
 
 // Macros to hook function calls into the HUD object
 #define HOOK_MESSAGE(x) gEngfuncs.pfnHookUserMsg(#x, __MsgFunc_##x );
