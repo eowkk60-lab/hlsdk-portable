@@ -1,3 +1,10 @@
+
+vec3_t g_vel, g_org;
+double jspeed = 0;
+double oldjspeed = 0;
+double jspeeddelta = 0;
+bool g_acceleration_negative = false;
+
 //========= Copyright (c) 1996-2002, Valve LLC, All rights reserved. ============
 //
 // Purpose: 

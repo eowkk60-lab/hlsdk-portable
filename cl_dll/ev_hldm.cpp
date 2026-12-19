@@ -1,3 +1,4 @@
+bool g_bGausscharge = false;
 /***
 *
 *	Copyright (c) 1996-2002, Valve LLC. All rights reserved.
@@ -781,6 +782,7 @@ void EV_FirePython( event_args_t *args )
 
 void EV_SpinGauss( event_args_t *args )
 {
+	g_bGausscharge = true;
 	int idx;
 	vec3_t origin;
 	vec3_t angles;
