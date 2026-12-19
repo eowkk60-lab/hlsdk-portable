@@ -21,6 +21,8 @@
 #include "nodes.h"
 #include "player.h"
 #include "gamerules.h"
+extern cvar_t sv_crowbar_won_damage;
+
 
 #define	CROWBAR_BODYHIT_VOLUME 128
 #define	CROWBAR_WALLHIT_VOLUME 512
@@ -255,7 +257,10 @@ int CCrowbar::Swing( int fFirst )
 			// UTIL_WeaponTimeBase() is always 0 and m_flNextPrimaryAttack is >= -1.0f, thus making
 			// m_flNextPrimaryAttack + 1 < UTIL_WeaponTimeBase() always evaluate to false.
 #if CLIENT_WEAPONS
-			if( ( m_flNextPrimaryAttack + 1.0f == UTIL_WeaponTimeBase() ) || g_pGameRules->IsMultiplayer() )
+				if( ( m_flNextPrimaryAttack + 1.0f == UTIL_WeaponTimeBase() )
+		|| ( ( sv_crowbar_won_damage.value != 0.0f ) && ( m_flNextPrimaryAttack == -1.0f ) )
+		|| g_pGameRules->IsMultiplayer() )
+
 #else
 			if( ( m_flNextPrimaryAttack + 1.0f < UTIL_WeaponTimeBase() ) || g_pGameRules->IsMultiplayer() )
 #endif
