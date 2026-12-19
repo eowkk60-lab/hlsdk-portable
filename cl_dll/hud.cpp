@@ -35,10 +35,6 @@
 
 cvar_t *hud_color;
 cvar_t *hud_textmode;
-bool IsXashFWGS( void )
-{
-	return gEngfuncs.pfnGetCvarPointer( "host_ver" ) != NULL;
-}
 
 
 class CHLVoiceStatusHelper : public IVoiceStatusHelper
